@@ -1,0 +1,49 @@
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif-2.1.0/csprd01/schemas/json-schema/sarif-2.1.0-4.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "edific-scan",
+          "version": "1.0.0",
+          "informationUri": "https://edific-systems.com/sample-finding/",
+          "rules": [
+            {
+              "id": "EDF-INV-003",
+              "name": "Silent IBAN Swap via MCP Tool Poisoning",
+              "shortDescription": {
+                "text": "Cross-tenant vendor IBAN rewrite with 24h velocity split"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "EDF-INV-003",
+          "level": "error",
+          "message": {
+            "text": "Poisoned vendor invoice can rewrite cross-tenant IBAN and split payout under four-eyes cap"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "repro/vulnerable_handler.py"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
