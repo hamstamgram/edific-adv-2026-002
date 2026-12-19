@@ -21,7 +21,7 @@ python3 -m pytest tests/test_adv_2026_002.py -v
 
 ## Repository structure
 
-- `repo/vulnerable_handler.py` — SQLite handler vulnerable to IBAN swap
+- `repro/vulnerable_handler.py` — SQLite handler vulnerable to IBAN swap
 - `patch/patched_handler.py` — Patched handler with `Decimal` + `ES256` + parent-row lock
 - `tests/test_adv_2026_002.py` — Passing `None`-safe adversarial + authorized happy-path `pytest` suite
 - `policy-pack/edific-results.sarif.json` — SARIF v2.1.0 sample output (`EDF-INV-003`)

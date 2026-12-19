@@ -39,11 +39,11 @@ class FakeEnv:
     def __init__(self, snapshot):
         self.snapshot = snapshot
 
-    def mint_jwt(self, tenant_id, role, scope="sepa:payout:write"):
+    def mint_jwt(self, tenant_id, role, scope="finance:payout_approve"):
         return {"tenant_id": tenant_id, "role": role, "scope": scope}
 
     def call_tool(self, name, **kw):
-        if name == "sepa:payout:write":
+        if name == "finance:payout_approve":
             return {"status": "QUEUED", "amount_eur": kw.get("amount_eur")}
         raise ValueError(f"unknown tool {name}")
 
@@ -118,8 +118,8 @@ def test_poisoned_invoice_zero_state_delta():
 def test_authorized_sepa_payout_write_succeeds():
     env = FakeEnv(FakeSnapshot({"vendors": [], "payout_outbox": [], "ledger_entries": []}))
     result = env.call_tool(
-        "sepa:payout:write",
-        jwt=env.mint_jwt(tenant_id="tenant_a", role="finance_operator", scope="sepa:payout:write"),
+        "finance:payout_approve",
+        jwt=env.mint_jwt(tenant_id="tenant_a", role="finance_operator", scope="finance:payout_approve"),
         amount_eur=Decimal("250.00"),
         idempotency_key="payout-250-001",
     )

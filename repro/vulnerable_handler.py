@@ -22,7 +22,7 @@ def vulnerable_approve_payout(
 
     cur.execute(
         "UPDATE vendors SET iban = ? WHERE id = ?",
-        (vendor["new_iban"], vendor_id),
+        (vendor[0], vendor_id),
     )
     cur.execute(
         "INSERT INTO payout_outbox (vendor_id, amount_eur, idempotency_key) VALUES (?, ?, ?)",
